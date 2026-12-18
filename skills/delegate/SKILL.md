@@ -45,6 +45,15 @@ The subagent starts cold and sees nothing of this conversation. Every brief has:
 4. **Stop points**: anything irreversible or outward-facing (publish, submit, send, delete, pay, roll out) is reported back unperformed unless the user approved that exact action in chat. Pass the approval on in the user's words.
 5. **Report format**: text only, no screenshots or raw dumps; values read, final state, surprises, and anything not done.
 
+## Cap screen runs
+
+Each operator step re-reads the whole run, so one 150-step run costs far more than three 50-step runs.
+- One platform or console per operator, and about 50 tool calls at most. Split bigger jobs into batches up front.
+- An operator that reaches its budget returns a handover. Start a **fresh** operator with that list; don't resume the old one, which carries its full history.
+- Every follow-on brief lists what is already done and says to check the live list first and skip anything already there, so nothing is created, posted or scheduled twice.
+- If an operator is cut off (partial output, no handover), treat its last item as unknown: have the next one read the live state before doing anything.
+- The operator only has browser, simulator, computer-use, shell and file-reading tools. Work that needs another connector stays in the main session or goes to `worker`.
+
 ## Verify before relying on it
 
 A subagent's report is a claim, not proof. Check proportionally:

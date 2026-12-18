@@ -10,7 +10,7 @@
       "name": "brain-and-hands",
       "source": "./",
       "description": "Delegation doctrine plus model-pinned subagents: Opus decides and verifies, Sonnet and Haiku do the high-volume work.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "license": "MIT",
       "keywords": ["subagents", "delegation", "cost"]
     }

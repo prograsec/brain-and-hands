@@ -20,7 +20,7 @@ It is not free. Briefing, the subagent's cold start, and verification all cost t
 | `agents/scout` | Haiku, read-only. Searches and summarises many files. |
 | `agents/worker` | Sonnet. Executes a fully specified change, build or test run. |
 | `agents/researcher` | Sonnet. Sourced web and document research. |
-| `agents/operator` | Sonnet. Drives screens and consoles; stops before irreversible actions. |
+| `agents/operator` | Sonnet. Drives screens and consoles with only the tools that needs; hands over after about 50 steps; stops before irreversible actions. |
 | `skills/delegate` | The doctrine: what to delegate, the brief template, how to verify. |
 | `hooks/session-start.sh` | A short reminder at session start (about 70 words). |
 
@@ -44,6 +44,7 @@ Then start sessions on an Opus-class model. The delegation rules are written for
 ## Tuning
 
 - Edit the `model:` line in any `agents/*.md` to change which model a role uses.
+- The operator has a `tools:` allowlist (browser, simulator, computer use, shell, file reading) and `maxTurns: 70` as a backstop. Add a server as `mcp__<server>__*` if your console work needs it.
 - Do not set `CLAUDE_CODE_SUBAGENT_MODEL`; it forces every subagent onto one model and removes the Haiku/Sonnet split.
 - If a delegated task came back wrong or cost more than doing it inline, adjust the "Delegate or do it inline" section of `skills/delegate/SKILL.md`.
 
